@@ -41,9 +41,11 @@
 ## Available Tools
 
 **JDKs**
+
 - JDK 21.0.9 (JetBrains Runtime): `C:\Program Files\Android\Android Studio\jbr\bin` (current Maven runtime + target JDK, used by all steps)
 
 **Build Tools**
+
 - Maven 3.9.9: `C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.9\bin` (compatible with Java 21 ✓)
 - No Maven/Gradle wrapper present in the project
 
@@ -62,14 +64,14 @@
 
 ### Technology Stack
 
-| Technology/Dependency | Current | Min Compatible | Why Incompatible |
-| --------------------- | ------- | -------------- | ---------------- |
-| Java | 17 | 21 | User requested |
-| Kotlin (kotlin-stdlib) | 1.8.21 | 1.9.20 | Kotlin 1.8.x does not support JVM target 21; 1.9.20+ required |
-| kotlin-maven-plugin | 1.8.21 | 1.9.20 | Must match kotlin-stdlib version; needs JVM 21 target support |
-| kotlin.compiler.jvmTarget | 1.8 | 21 | Must be updated to match new Java target |
-| maven-compiler-plugin | 3.8.1 | 3.11.0 | 3.8.x does not officially support Java 21 source/target |
-| Maven | 3.9.9 | 3.9.0 | Already compatible with Java 21 ✓ |
+| Technology/Dependency     | Current | Min Compatible | Why Incompatible                                              |
+| ------------------------- | ------- | -------------- | ------------------------------------------------------------- |
+| Java                      | 17      | 21             | User requested                                                |
+| Kotlin (kotlin-stdlib)    | 1.8.21  | 1.9.20         | Kotlin 1.8.x does not support JVM target 21; 1.9.20+ required |
+| kotlin-maven-plugin       | 1.8.21  | 1.9.20         | Must match kotlin-stdlib version; needs JVM 21 target support |
+| kotlin.compiler.jvmTarget | 1.8     | 21             | Must be updated to match new Java target                      |
+| maven-compiler-plugin     | 3.8.1   | 3.11.0         | 3.8.x does not officially support Java 21 source/target       |
+| Maven                     | 3.9.9   | 3.9.0          | Already compatible with Java 21 ✓                             |
 
 ### Derived Upgrades
 
@@ -129,12 +131,13 @@
 ## Key Challenges
 
 - **Kotlin JVM Target Alignment**
-   - **Challenge**: Kotlin 1.8.x does not support JVM target 21. The existing `kotlin.compiler.jvmTarget=1.8` must be updated to `21`, which requires Kotlin 1.9.20+.
-   - **Strategy**: Upgrade Kotlin to 1.9.25 (latest stable 1.9.x) in the same step as the Java target upgrade. The Kotlin 1.9.x series is backward-compatible with existing Kotlin 1.8.x source code.
+  - **Challenge**: Kotlin 1.8.x does not support JVM target 21. The existing `kotlin.compiler.jvmTarget=1.8` must be updated to `21`, which requires Kotlin 1.9.20+.
+  - **Strategy**: Upgrade Kotlin to 1.9.25 (latest stable 1.9.x) in the same step as the Java target upgrade. The Kotlin 1.9.x series is backward-compatible with existing Kotlin 1.8.x source code.
 
 ## Plan Review
 
 This is a focused, low-risk Java 17→21 upgrade for a small Kotlin/Java logging library:
+
 - No Spring Boot or Jakarta EE migration required
 - No test code exists in the project (0 tests baseline)
 - JDK 21 and Maven 3.9.9 are already available and Maven already runs on JDK 21
